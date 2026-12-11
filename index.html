@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12345a">
+  <title>Macalin Caawiye | Bare Secondary School</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">BC</div>
+    <div class="brand-copy">
+      <div class="eyebrow">BARE SECONDARY SCHOOL</div>
+      <h1>Macalin Caawiye</h1>
+      <p>AI Teaching & Planning Assistant</p>
+    </div>
+    <span class="grade-tag">GRADE 9–10</span>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <div class="eyebrow blue">YOUR CLASSROOM PLANNING PARTNER</div>
+        <h2>Plan better. Teach with confidence.</h2>
+        <p>Upload a Teacher Guide or curriculum document, then create plans and ask questions grounded in your materials.</p>
+      </div>
+      <div class="welcome-icon" aria-hidden="true">✦</div>
+    </section>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="panel">
+          <h3>Teaching context</h3>
+          <label for="grade">Grade</label>
+          <select id="grade">
+            <option value="Grade 9">Grade 9</option>
+            <option value="Grade 10" selected>Grade 10</option>
+          </select>
+          <label for="subject">Subject</label>
+          <select id="subject">
+            <option>English</option><option>Geography</option><option>History</option>
+            <option>Information Technology</option><option>Citizenship Education</option>
+            <option>Chemistry</option><option>Economics</option><option>Mathematics</option>
+            <option>Biology</option><option>Physics</option><option>Somali</option>
+            <option>Amharic</option><option>Other / Not listed</option>
+          </select>
+          <label for="teacher">Teacher name <span class="optional">(optional)</span></label>
+          <input id="teacher" type="text" placeholder="Enter your name">
+          <label for="year">Academic year</label>
+          <input id="year" type="text" value="2019 E.C.">
+        </div>
+
+        <div class="panel upload-panel">
+          <div class="panel-heading">
+            <h3>Knowledge documents</h3>
+            <span id="doc-count" class="count">0 files</span>
+          </div>
+          <p class="muted small">Upload Teacher Guides, syllabi, textbooks or school calendars. Files are processed in this browser and are not saved to a server.</p>
+          <label class="upload-drop" for="file-input">
+            <span class="upload-symbol">↑</span>
+            <strong>Upload documents</strong>
+            <span>PDF, DOCX or TXT</span>
+          </label>
+          <input id="file-input" type="file" accept=".pdf,.docx,.txt" multiple hidden>
+          <div id="file-list" class="file-list"><div class="empty-docs">No documents uploaded yet.</div></div>
+          <button id="clear-docs" class="button button-quiet button-full" type="button" disabled>Remove all documents</button>
+        </div>
+
+        <div class="privacy-note">
+          <strong>Privacy note</strong>
+          <p>Your uploaded documents stay in this browser session. When you ask AI, only selected relevant text excerpts are sent to the AI provider.</p>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <div class="panel api-panel">
+          <div class="panel-heading">
+            <div><h3>AI connection</h3><p class="muted small">Add your own API key for AI-generated answers.</p></div>
+            <span id="api-status" class="status status-off">Not connected</span>
+          </div>
+          <div class="api-row">
+            <input id="api-key" type="password" autocomplete="off" placeholder="Paste your OpenAI API key (sk-...)">
+            <button id="toggle-key" class="button button-quiet" type="button">Show</button>
+            <button id="connect" class="button button-primary" type="button">Use key</button>
+          </div>
+          <p class="tiny muted">The key is kept in memory only and is not included in this website or saved to GitHub. Do not use a personal key on a shared/public computer.</p>
+        </div>
+
+        <div class="tool-tabs" role="tablist" aria-label="Teaching tools">
+          <button class="tab active" data-tool="annual" type="button">▦ Annual Plan</button>
+          <button class="tab" data-tool="lesson" type="button">▤ Lesson Plan</button>
+          <button class="tab" data-tool="assistant" type="button">✧ Chatbot</button>
+        </div>
+
+        <div class="panel tool-panel" id="annual-tool">
+          <div class="tool-title"><div class="tool-icon">▦</div><div><h3>Annual Teaching Plan</h3><p class="muted small">Create a year plan using the uploaded Teacher Guide and academic calendar.</p></div></div>
+          <div class="form-grid">
+            <div><label for="weeks">Teaching weeks</label><input id="weeks" type="number" min="1" max="52" value="36"></div>
+            <div><label for="periods">Periods per week</label><input id="periods" type="number" min="1" max="20" value="4"></div>
+            <div><label for="start-month">Starting month</label><input id="start-month" type="text" value="September"></div>
+            <div><label for="end-month">Ending month</label><input id="end-month" type="text" value="June"></div>
+          </div>
+          <label for="annual-notes">Additional instructions <span class="optional">(optional)</span></label>
+          <textarea id="annual-notes" rows="3" placeholder="e.g. Include revision weeks, midterm exam and final exam."></textarea>
+          <button class="button button-primary generate" data-action="annual" type="button">Generate Annual Plan <span>→</span></button>
+        </div>
+
+        <div class="panel tool-panel hidden" id="lesson-tool">
+          <div class="tool-title"><div class="tool-icon">▤</div><div><h3>Daily / Weekly Lesson Plan</h3><p class="muted small">Prepare a structured lesson based on the selected Teacher Guide.</p></div></div>
+          <div class="form-grid">
+            <div><label for="unit">Unit / Chapter</label><input id="unit" type="text" placeholder="e.g. Unit 1"></div>
+            <div><label for="topic">Lesson topic</label><input id="topic" type="text" placeholder="Enter topic"></div>
+            <div><label for="duration">Duration</label><input id="duration" type="text" value="40 minutes"></div>
+            <div><label for="lesson-type">Plan type</label><select id="lesson-type"><option>Daily lesson plan</option><option>Weekly lesson plan</option></select></div>
+          </div>
+          <label for="lesson-notes">Special instructions <span class="optional">(optional)</span></label>
+          <textarea id="lesson-notes" rows="3" placeholder="e.g. Use group work and formative assessment."></textarea>
+          <button class="button button-primary generate" data-action="lesson" type="button">Generate Lesson Plan <span>→</span></button>
+        </div>
+
+        <div class="panel tool-panel hidden" id="assistant-tool">
+          <div class="tool-title"><div class="tool-icon">✧</div><div><h3>Macalin Caawiye Chatbot</h3><p class="muted small">Chat with your uploaded Teacher Guides and curriculum documents.</p></div></div>
+          <div id="chat-messages" class="chat-messages" aria-live="polite">
+            <div class="chat-bubble assistant"><strong>Macalin Caawiye</strong><p>Hello! Upload a Teacher Guide, connect your AI key, and ask me about the curriculum, lesson topics or teaching methods.</p></div>
+          </div>
+          <div class="chat-compose">
+            <textarea id="question" rows="2" placeholder="Type your question… (Enter to send, Shift + Enter for a new line)"></textarea>
+            <button class="button button-primary generate chat-send" data-action="assistant" type="button">Send ↑</button>
+          </div>
+          <p class="tiny muted">Answers use relevant excerpts from your uploaded documents and show their source files.</p>
+        </div>
+
+        <section class="panel result-panel">
+          <div class="panel-heading">
+            <div><h3>Generated result</h3><p class="muted small">Review and edit the output before using it.</p></div>
+            <div class="result-actions">
+              <button id="copy-result" class="button button-quiet" type="button" disabled>Copy</button>
+              <button id="download-result" class="button button-quiet" type="button" disabled>Download Word</button>
+            </div>
+          </div>
+          <div id="loading" class="loading hidden"><span class="spinner"></span> Reading your documents and preparing an answer…</div>
+          <textarea id="result" class="result-editor" placeholder="Your Annual Plan, Lesson Plan or answer will appear here. You can edit it before downloading." spellcheck="true"></textarea>
+          <div id="source-note" class="source-note">Sources will be listed here after an AI response.</div>
+        </section>
+        <footer>Macalin Caawiye · Bare Secondary School · Grade 9 & 10</footer>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
